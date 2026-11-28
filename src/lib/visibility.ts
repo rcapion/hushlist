@@ -13,16 +13,29 @@
  * on the others' lists (Richard, 2026-11-16): what the rest of us have taken
  * is not for a child who might tell. A taken wish looks free to them, and
  * trying to reserve it is the one way they learn it was taken.
+ *
+ * An adult's reservations are VEILED by default (Richard, 2026-11-28): filling
+ * in a child's list with the child beside you, or lending the phone to the
+ * spouse, must not spoil anything by accident. While veiled an adult is blind
+ * everywhere, as on their own list — no names, not even their own, and no
+ * Reservér, since a refused one would tell. One tap shows them for a few
+ * minutes (session.ts). No code: it guards against glimpses, not snooping;
+ * the family link shows everything anyway.
  */
 
 export type Viewer =
   | { kind: "guest"; name: string | null }
-  | { kind: "owner"; personId: number }
+  | { kind: "owner"; personId: number; veiled: boolean }
   | { kind: "child"; personId: number };
 
-/** A logged-in member as a viewer: adults are owners, a child is a child. */
-export function memberViewer(person: { id: number; isAdult: boolean }): Viewer {
-  return person.isAdult ? { kind: "owner", personId: person.id } : { kind: "child", personId: person.id };
+/**
+ * A logged-in member as a viewer: adults are owners, a child is a child.
+ * `shown`: the adult has tapped to see reservations (reservationsShown()).
+ */
+export function memberViewer(person: { id: number; isAdult: boolean }, shown: boolean): Viewer {
+  return person.isAdult
+    ? { kind: "owner", personId: person.id, veiled: !shown }
+    : { kind: "child", personId: person.id };
 }
 
 export type Reservation = {
@@ -57,14 +70,15 @@ export type WishView = Wish & { reservation: ReservationView };
 /** Sees who has reserved what — the names, not just one's own. */
 export function canSeeReservations(viewer: Viewer, listOwnerId: number): boolean {
   if (viewer.kind === "guest") return true;
-  if (viewer.kind === "child") return false;
+  if (viewer.kind === "child" || viewer.veiled) return false;
   // Parents manage the children's lists and see everything on them; the spouse's
   // list is a guest list to the other adult. Only one's own list is blind.
   return viewer.personId !== listOwnerId;
 }
 
-/** May reserve on this list: anyone, on any list but their own. */
+/** May reserve on this list: anyone, on any list but their own — an adult only while shown. */
 export function canReserve(viewer: Viewer, listOwnerId: number): boolean {
+  if (viewer.kind === "owner" && viewer.veiled) return false;
   return viewer.kind === "guest" || viewer.personId !== listOwnerId;
 }
 

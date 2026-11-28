@@ -37,6 +37,26 @@ adult who opens it can see reservations on their own list. Closing that gap
 would need guest accounts, which costs more friction than it is worth. Do not
 give the children the family link.
 
+### Veiled by default
+
+A logged-in adult sees **no** reservations until they tap **Vis det** ("Show
+them"), in the line under a list's title that says they are hidden. Then they
+show for ten minutes, with a band across the top and **Skjul** ("Hide") in it.
+They are veiled again when the page goes to the background — the phone locked,
+handed over, another app opened — and when the time is up.
+
+The case is accidental, not curious: filling in a child's list with the child
+beside you, or lending your phone to your partner. While veiled an adult is
+blind everywhere, as on their own list: no names, not even their own
+reservations, no "Du har reserveret", a neutral order, and no Reservér, since
+a refused one would tell. The print view and the history's givers follow the
+same switch.
+
+No code to unveil, by decision: the code sits in a password manager anyway,
+and the family link shows everything. It guards against glimpses, not
+snooping. The switch is a cookie (`ol_shown`, `src/lib/session.ts`); the
+stripping is in `visibility.ts` like the rest.
+
 ## Wishes
 
 - Title, link, price, picture, note, and one flag: **★ Største ønske** (the

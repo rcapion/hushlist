@@ -7,7 +7,7 @@ import { WishImage } from "@/components/wish-image";
 import { getPerson, receivedRows } from "@/lib/db";
 import { displayHost } from "@/lib/product";
 import { groupHistory } from "@/lib/received";
-import { requireMember } from "@/lib/session";
+import { requireMember, reservationsShown } from "@/lib/session";
 import { getT } from "@/i18n/server";
 import { canManage, canSeeReservations, memberViewer } from "@/lib/visibility";
 
@@ -29,7 +29,7 @@ export default async function Received(props: PageProps<"/liste/[id]/opfyldt">) 
   const manage = canManage(member, owner);
   // Whoever could see the reservation on the live list sees the giver at once
   // (a spouse, a parent); the owner and a child wait for received.ts to allow it.
-  const seesGivers = canSeeReservations(memberViewer(member), owner.id);
+  const seesGivers = canSeeReservations(memberViewer(member, await reservationsShown()), owner.id);
   const groups = groupHistory(receivedRows(owner.id), owner.birthday, owner.name, new Date(), t.time, seesGivers);
 
   return (

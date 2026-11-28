@@ -5,7 +5,7 @@ import { PrintButton } from "@/components/print-button";
 import { PrintList } from "@/components/print-list";
 import { sizesAge } from "@/lib/sizes";
 import { getPerson, listForViewer } from "@/lib/db";
-import { requireMember } from "@/lib/session";
+import { requireMember, reservationsShown } from "@/lib/session";
 import { getT } from "@/i18n/server";
 import { memberViewer, ownerGuestId } from "@/lib/visibility";
 
@@ -22,7 +22,7 @@ export default async function OwnerPrint(props: PageProps<"/liste/[id]/print">) 
     <PrintList
       title={t.print.title(owner.name)}
       sizes={owner.sizes && owner.sizesAt && `${owner.sizes} (${sizesAge(owner.sizesAt, t.time)})`}
-      wishes={listForViewer(memberViewer(adult), owner.id, ownerGuestId(adult.id))}
+      wishes={listForViewer(memberViewer(adult, await reservationsShown()), owner.id, ownerGuestId(adult.id))}
       back={
         <>
           <Link href={`/liste/${owner.id}`} className="btn btn-ghost !px-0">{t.print.back}</Link>

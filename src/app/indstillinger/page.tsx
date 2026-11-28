@@ -320,7 +320,7 @@ export default async function Settings(props: PageProps<"/indstillinger">) {
                 <li>{i.safari.step2.before}<b>{i.safari.step2.getUrl}</b>{i.safari.step2.middle}<b>{i.safari.step2.runJs}</b>{i.safari.step2.after}</li>
                 <li>{i.safari.step3.before}<code>html</code> = <i>{i.safari.step3.result}</i>{i.safari.step3.after}</li>
               </ol>
-              <pre className="mt-3 overflow-x-auto rounded bg-black/5 p-3 text-xs">{SAFARI_SCRIPT}</pre>
+              <pre className="mt-3 overflow-x-auto rounded bg-ink/5 p-3 text-xs">{SAFARI_SCRIPT}</pre>
             </details>
           )}
         </Section>

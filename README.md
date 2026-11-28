@@ -78,6 +78,9 @@ mail, has no tracking and makes no calls home.
 - **The one rule.** On your own list you never see a reservation. The server
   enforces this, and a test covers it (`test/visibility.test.ts`). It is not
   just hidden in the page.
+- **No spoilers over your shoulder.** Logged in, you see what others have
+  reserved only after one tap, for ten minutes or until you leave the app.
+  Fill in a child's list with the child beside you, or lend your phone.
 - **Paste a link and the wish fills itself in.** The app reads the title, a
   picture and the price from the shop page. You can also upload your own
   picture, or type a wish without a link.

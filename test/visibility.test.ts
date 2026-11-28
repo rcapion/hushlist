@@ -33,7 +33,7 @@ test.before(async () => {
   db.reserve(barnAsWish, "Mormor", "cookie-mormor");
 });
 
-const asOwner = (p: { id: number }) => ({ kind: "owner" as const, personId: p.id });
+const asOwner = (p: { id: number }) => ({ kind: "owner" as const, personId: p.id, veiled: false });
 const guest = { kind: "guest" as const, name: "Mormor" };
 
 test("an owner sees nothing on their own list", () => {
@@ -190,4 +190,37 @@ test("a child sees their own reservations on the others' lists, and no one else'
   // And their own list stays blind.
   db.addWish(child.id, { title: "Cykel" });
   assert.deepEqual(db.listForViewer(asChild, child.id)[0].reservation, { visible: false });
+});
+
+test("a veiled adult sees no reservation anywhere, not even their own, and cannot reserve", async () => {
+  const { buyerOrder } = await import("../src/lib/order");
+  const { canReserve, canSeeReservations, memberViewer } = await import("../src/lib/visibility");
+  const mineId = "owner:" + richard.id;
+  const free = db.addWish(anna.id, { title: "Uld-sokker" });
+  const taken = db.addWish(anna.id, { title: "Parfume" });
+  const mine = db.addWish(anna.id, { title: "Smykke" });
+  db.reserve(taken, "Mormor", "g_" + "m".repeat(22));
+  db.reserve(mine, "Richard", mineId);
+
+  // The default for a logged-in adult is veiled: memberViewer(…, false).
+  const veiled = memberViewer({ id: richard.id, isAdult: true }, false);
+  const list = db.listForViewer(veiled, anna.id, mineId);
+  for (const w of list) assert.deepEqual(w.reservation, { visible: false });
+  assert.doesNotMatch(JSON.stringify(list), /Mormor|owner:|g_m/);
+  // The order is the database's, so it cannot hint at what is taken.
+  assert.deepEqual(buyerOrder(list).map((w) => w.id), list.map((w) => w.id));
+  assert.equal(canReserve(veiled, anna.id), false, "a refused Reservér would tell");
+  assert.equal(canSeeReservations(veiled, barnA.id), false, "the children's lists too");
+
+  // One tap: everything as before.
+  const shown = memberViewer({ id: richard.id, isAdult: true }, true);
+  const open = db.listForViewer(shown, anna.id, mineId);
+  const by = (id: number) => open.find((w) => w.id === id)!.reservation;
+  assert.deepEqual(by(free), { visible: true, reservation: null, mine: false });
+  const t = by(taken), m = by(mine);
+  assert.equal(t.visible && t.reservation?.guestName, "Mormor");
+  assert.equal(m.visible && m.mine, true);
+
+  // A child is not affected by the veil: memberViewer ignores it.
+  assert.deepEqual(memberViewer({ id: barnA.id, isAdult: false }, false), { kind: "child", personId: barnA.id });
 });

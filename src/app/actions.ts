@@ -18,6 +18,9 @@ import {
   logOut,
   rememberFamily,
   requireAdult,
+  reservationsShown,
+  showReservations,
+  veilReservations,
   requireMember,
   requireFamilyToken,
   sessionToken,
@@ -345,10 +348,22 @@ export async function ownerReserveAction(form: FormData): Promise<void> {
   const member = await requireMember();
   const wishId = id(form, "wishId");
   const ownerId = db.wishOwner(wishId);
-  if (!ownerId || !canReserve(memberViewer(member), ownerId)) return;
+  if (!ownerId || !canReserve(memberViewer(member, await reservationsShown()), ownerId)) return;
   if (form.get("release")) db.release(wishId, ownerGuestId(member.id));
   else if (!db.reserve(wishId, member.name, ownerGuestId(member.id))) redirect(`/liste/${ownerId}?optaget=${wishId}`);
   revalidatePath(`/liste/${ownerId}`);
+}
+
+/** "Vis reserveret": for SHOWN_MINUTES, or until the page is left (RevealToggle). */
+export async function showReservationsAction(): Promise<void> {
+  await requireAdult();
+  await showReservations();
+  revalidatePath("/liste", "layout");
+}
+
+export async function veilReservationsAction(): Promise<void> {
+  await veilReservations();
+  revalidatePath("/liste", "layout");
 }
 
 /** A parent undoing a reservation on a child's list — a griefing guest, a mistake. */

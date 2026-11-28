@@ -29,14 +29,14 @@ test("a child with a login manages their own list and nobody else's", () => {
   assert.ok(!canManage(child, sibling));
   assert.ok(!canManage(child, richard));
   // ...and is blind on their own list, like everyone, while buying for the others.
-  assert.ok(!canSeeReservations({ kind: "owner", personId: child.id }, child.id));
-  assert.ok(canSeeReservations({ kind: "owner", personId: child.id }, sibling.id));
+  assert.ok(!canSeeReservations({ kind: "owner", personId: child.id, veiled: false }, child.id));
+  assert.ok(canSeeReservations({ kind: "owner", personId: child.id, veiled: false }, sibling.id));
 });
 
 test("reservations: blind on one's own list only", () => {
-  assert.ok(!canSeeReservations({ kind: "owner", personId: 1 }, 1));
-  assert.ok(canSeeReservations({ kind: "owner", personId: 1 }, 2));
-  assert.ok(canSeeReservations({ kind: "owner", personId: 1 }, 3));
+  assert.ok(!canSeeReservations({ kind: "owner", personId: 1, veiled: false }, 1));
+  assert.ok(canSeeReservations({ kind: "owner", personId: 1, veiled: false }, 2));
+  assert.ok(canSeeReservations({ kind: "owner", personId: 1, veiled: false }, 3));
   assert.ok(canSeeReservations({ kind: "guest", name: "Mormor" }, 1));
 });
 

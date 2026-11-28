@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { AddWishForm } from "@/components/add-wish-form";
 import { MyReservations, myReservations } from "@/components/my-reservations";
 import { PeopleNav } from "@/components/people-nav";
+import { ShowReservedButton, ShownBand } from "@/components/reveal-toggle";
 import { SelectForm } from "@/components/select-form";
 import { ShareButton } from "@/components/share-button";
 import { SizesLine } from "@/components/sizes-line";
@@ -11,7 +12,7 @@ import { WishCard } from "@/components/wish-card";
 import { familyToken, getPerson, listForViewer, listPeople, receivedRows } from "@/lib/db";
 import { buyerOrder } from "@/lib/order";
 import { sizesAge, sizesStale } from "@/lib/sizes";
-import { publicOrigin, requireMember } from "@/lib/session";
+import { publicOrigin, requireMember, shownUntil } from "@/lib/session";
 import { getT } from "@/i18n/server";
 import { canManage, canReserve, memberViewer, ownerGuestId } from "@/lib/visibility";
 
@@ -27,7 +28,9 @@ export default async function ListPage(props: PageProps<"/liste/[id]">) {
 
   const own = owner.id === adult.id;
   const manage = canManage(adult, owner);
-  const viewer = memberViewer(adult);
+  const until = await shownUntil();
+  const viewer = memberViewer(adult, until !== null);
+  const veiled = viewer.kind === "owner" && viewer.veiled;
   const buys = canReserve(viewer, owner.id);
   const people = listPeople();
   // Hidden wishes only on lists this adult manages: their own, the children's.
@@ -45,6 +48,7 @@ export default async function ListPage(props: PageProps<"/liste/[id]">) {
 
   return (
     <main className="mx-auto max-w-2xl px-5 pt-6 pb-24">
+      {until !== null && adult.isAdult && <ShownBand until={until} />}
       <header className="no-print mb-6 flex items-center justify-between text-sm">
         <span className="font-serif text-lg">{t.list.page.brand}</span>
         <div className="flex items-center gap-3">
@@ -85,7 +89,9 @@ export default async function ListPage(props: PageProps<"/liste/[id]">) {
         <p className="mt-1 text-sm text-muted">
           {own
             ? t.list.page.seesOwn
-            : manage
+            : veiled
+              ? <>{t.list.page.seesVeiled} <ShowReservedButton /></>
+              : manage
               ? t.list.page.seesManage(owner.name)
               : adult.isAdult
                 ? t.list.page.seesAdult(owner.name)

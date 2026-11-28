@@ -16,6 +16,7 @@ export const list: Messages["list"] = {
     seesManage: (name: string) => `You can see what has been reserved. ${name} can't.`,
     seesAdult: (name: string) => `${name} can't see what has been reserved.`,
     seesChild: "You can see what you have reserved yourself. Not what the others have.",
+    seesVeiled: "Reservations are hidden, so nobody sees them over your shoulder.",
     lostBefore: "Someone has already reserved ",
     lostAfter: ". Pick another present from the list.",
     addPlaceholder: "Paste a link or type a wish",
@@ -23,6 +24,11 @@ export const list: Messages["list"] = {
     empty: "No wishes yet.",
     gotItOwn: "Did you get it?",
     gotItOf: (name: string) => `Did ${name} get it?`,
+  },
+  reveal: {
+    show: "Show them",
+    shown: "Reservations are showing",
+    hide: "Hide",
   },
   received: {
     back: "← Back",

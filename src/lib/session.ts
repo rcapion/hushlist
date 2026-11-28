@@ -12,6 +12,10 @@ export const SESSION_COOKIE = "ol_session";
 export const GUEST_ID_COOKIE = "ol_guest";
 export const GUEST_NAME_COOKIE = "ol_name";
 export const FAMILY_COOKIE = "ol_family";
+export const SHOWN_COOKIE = "ol_shown";
+
+/** How long one tap on "Vis reserveret" lasts. The page also veils on leaving. */
+export const SHOWN_MINUTES = 10;
 
 const YEAR = 60 * 60 * 24 * 365;
 
@@ -86,6 +90,37 @@ export async function logOut(): Promise<void> {
 
 export async function sessionToken(): Promise<string | null> {
   return (await cookies()).get(SESSION_COOKIE)?.value ?? null;
+}
+
+// ── showing reservations ────────────────────────────────────────────────────
+
+/**
+ * Until when this browser shows reservations (epoch ms), or null when veiled —
+ * the default. A plain cookie, not a secret: the veil is against glimpses, and
+ * whoever edits a cookie could open the family link instead (visibility.ts).
+ */
+export async function shownUntil(): Promise<number | null> {
+  const until = Number((await cookies()).get(SHOWN_COOKIE)?.value);
+  return Number.isFinite(until) && until > Date.now() ? until : null;
+}
+
+export async function reservationsShown(): Promise<boolean> {
+  return (await shownUntil()) !== null;
+}
+
+export async function showReservations(): Promise<void> {
+  const until = Date.now() + SHOWN_MINUTES * 60_000;
+  (await cookies()).set(SHOWN_COOKIE, String(until), {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: await secure(),
+    path: "/",
+    maxAge: SHOWN_MINUTES * 60,
+  });
+}
+
+export async function veilReservations(): Promise<void> {
+  (await cookies()).delete(SHOWN_COOKIE);
 }
 
 // ── guests ──────────────────────────────────────────────────────────────────

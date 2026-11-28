@@ -20,7 +20,7 @@ test("a hidden wish reaches only a caller that asked for it, and cannot be reser
 
   const guest = { kind: "guest", name: "Esther" } as const;
   assert.deepEqual(db.listForViewer(guest, ida.id).map((w) => w.id), [shown]);
-  const managed = db.listForViewer({ kind: "owner", personId: 99 }, ida.id, null, { withHidden: true });
+  const managed = db.listForViewer({ kind: "owner", personId: 99, veiled: false }, ida.id, null, { withHidden: true });
   assert.deepEqual(managed.map((w) => [w.id, w.hidden]).sort(), [[hidden, true], [shown, false]].sort());
 
   assert.equal(db.reserve(hidden, "Esther", "g_aaaaaaaaaaaaaaaaaaaaaa"), false);

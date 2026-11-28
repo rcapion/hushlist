@@ -20,6 +20,25 @@
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
 }
 
+/*
+ * Dark: the same room with the lamp on. Screen only, so a printout from a dark
+ * phone still comes out as ink on paper.
+ */
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-paper: #191613;
+    --color-card: #231f1b;
+    --color-ink: #ece5da;
+    --color-muted: #a1968a;
+    --color-line: #3a332c;
+    --color-accent: #d9946a;
+    --color-accent-soft: #3b2a1f;
+    --color-taken: #94b598;
+    --color-taken-soft: #26302a;
+  }
+}
+
 html {
   background: var(--color-paper);
   color: var(--color-ink);

@@ -16,6 +16,7 @@ export const list = {
     seesManage: (name: string) => `Du kan se, hvad der er reserveret. ${name} kan ikke.`,
     seesAdult: (name: string) => `${name} kan ikke se, hvad der er reserveret.`,
     seesChild: "Du kan se det, du selv har reserveret. Ikke hvad de andre har.",
+    seesVeiled: "Det reserverede er skjult, så ingen ser det over din skulder.",
     lostBefore: "Nogen har allerede reserveret ",
     lostAfter: ". Find en anden gave på listen.",
     addPlaceholder: "Indsæt et link eller et ønske",
@@ -23,6 +24,11 @@ export const list = {
     empty: "Ingen ønsker endnu.",
     gotItOwn: "Fik du den?",
     gotItOf: (name: string) => `Fik ${name} den?`,
+  },
+  reveal: {
+    show: "Vis det",
+    shown: "Det reserverede vises",
+    hide: "Skjul",
   },
   received: {
     back: "← Tilbage",

@@ -18,7 +18,7 @@ services:
     # A released image (CHANGELOG.md). Pin the version; to update, change it
     # and run `docker compose pull && docker compose up -d`. To build from this
     # checkout instead, replace the line with `build: ../..`.
-    image: ghcr.io/rcapion/hushlist:0.1.0
+    image: ghcr.io/rcapion/hushlist:0.2.0
     container_name: hushlist
     restart: unless-stopped
     init: true

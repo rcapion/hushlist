@@ -4,7 +4,7 @@ Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor
 version may change what a host has to do; each section says so under
 **Upgrading**.
 
-## Unreleased
+## 0.2.0 (2026-11-28)
 
 - Dark mode, following the phone's or computer's setting. Printing stays ink
   on paper.
@@ -12,6 +12,9 @@ version may change what a host has to do; each section says so under
   and hidden again after ten minutes or when the app goes to the background.
   A child beside you, or a partner borrowing your phone, sees nothing by
   accident. Guests and the family link are unchanged.
+
+**Upgrading:** nothing to change; set the image to `0.2.0`. Tell the adults
+in the household: what others reserved is now behind "Show them".
 
 ## 0.1.0 (2026-11-19)
 
